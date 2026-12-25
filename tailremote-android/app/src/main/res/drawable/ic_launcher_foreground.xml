@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist borderless black remote angled 45° left -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-45">
+        <!-- Remote body (26x56 pill, rx=13 — fits cleanly inside r=33 safe zone) -->
+        <path
+            android:fillColor="#0B0B0B"
+            android:pathData="M54,26 C61.18,26 67,31.82 67,39 L67,69 C67,76.18 61.18,82 54,82 C46.82,82 41,76.18 41,69 L41,39 C41,31.82 46.82,26 54,26 Z" />
+
+        <!-- Subtle power indicator dot (top, muted Nothing crimson) -->
+        <path
+            android:fillColor="#C2464B"
+            android:pathData="M54,32.5 A1.6,1.6 0 1,0 54,35.7 A1.6,1.6 0 1,0 54,32.5 Z" />
+
+        <!-- Tailscale 3x3 dot-grid icon as remote buttons (centered in upper-middle) -->
+        <!-- Row 1 (y=42.5): dim dots -->
+        <path
+            android:fillColor="#4A4A4A"
+            android:pathData="M47.8,40.4 A2.1,2.1 0 1,0 47.8,44.6 A2.1,2.1 0 1,0 47.8,40.4 Z" />
+        <path
+            android:fillColor="#4A4A4A"
+            android:pathData="M54,40.4 A2.1,2.1 0 1,0 54,44.6 A2.1,2.1 0 1,0 54,40.4 Z" />
+        <path
+            android:fillColor="#4A4A4A"
+            android:pathData="M60.2,40.4 A2.1,2.1 0 1,0 60.2,44.6 A2.1,2.1 0 1,0 60.2,40.4 Z" />
+
+        <!-- Row 2 (y=48.7): bright white dots -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M47.8,46.6 A2.1,2.1 0 1,0 47.8,50.8 A2.1,2.1 0 1,0 47.8,46.6 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,46.6 A2.1,2.1 0 1,0 54,50.8 A2.1,2.1 0 1,0 54,46.6 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60.2,46.6 A2.1,2.1 0 1,0 60.2,50.8 A2.1,2.1 0 1,0 60.2,46.6 Z" />
+
+        <!-- Row 3 (y=54.9): dim corners, bright center -->
+        <path
+            android:fillColor="#4A4A4A"
+            android:pathData="M47.8,52.8 A2.1,2.1 0 1,0 47.8,57.0 A2.1,2.1 0 1,0 47.8,52.8 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,52.8 A2.1,2.1 0 1,0 54,57.0 A2.1,2.1 0 1,0 54,52.8 Z" />
+        <path
+            android:fillColor="#4A4A4A"
+            android:pathData="M60.2,52.8 A2.1,2.1 0 1,0 60.2,57.0 A2.1,2.1 0 1,0 60.2,52.8 Z" />
+
+        <!-- Subtle bottom minimalist remote rocker pill -->
+        <path
+            android:fillColor="#262626"
+            android:pathData="M54,64 C55.66,64 57,65.34 57,67 L57,72 C57,73.66 55.66,75 54,75 C52.34,75 51,73.66 51,72 L51,67 C51,65.34 52.34,64 54,64 Z" />
+    </group>
+</vector>

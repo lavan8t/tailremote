@@ -1,0 +1,62 @@
+diff --git a/tailrtc/src/tailrtc.c b/tailrtc/src/tailrtc.c
+index 5f601be..81666de 100644
+--- a/tailrtc/src/tailrtc.c
++++ b/tailrtc/src/tailrtc.c
+@@ -313,6 +313,14 @@ tailrtc_t *tailrtc_create(const tailrtc_config_t *config)
+     int buf_sz = 1024 * 1024;
+     (void)tailrtc_setsockopt(rtc->sock, SOL_SOCKET, SO_SNDBUF, &buf_sz, sizeof(buf_sz));
+     (void)tailrtc_setsockopt(rtc->sock, SOL_SOCKET, SO_RCVBUF, &buf_sz, sizeof(buf_sz));
++#if defined(__ANDROID__)
++    {
++        int tos = 0xB8; /* DSCP EF (46) — Wi-Fi WMM priority queue */
++        int prio = 6;   /* TC_PRIO_INTERACTIVE */
++        (void)tailrtc_setsockopt(rtc->sock, IPPROTO_IP, IP_TOS, &tos, sizeof(tos));
++        (void)tailrtc_setsockopt(rtc->sock, SOL_SOCKET, SO_PRIORITY, &prio, sizeof(prio));
++    }
++#endif
+ 
+ #if defined(_WIN32)
+     rtc->wake_sock = socket(AF_INET, SOCK_DGRAM, 0);
+@@ -486,6 +494,15 @@ static int generate_session_answer(const tailrtc_t *rtc,
+     return tailrtc_sdp_generate_answer(&ap, answer_buf, answer_cap);
+ }
+ 
++#if defined(__ANDROID__) || defined(__linux__)
++int tailrtc_android_get_sock_fd(tailrtc_t *rtc, uint16_t *out_port)
++{
++    if (!rtc) return -1;
++    if (out_port) *out_port = rtc->local_port;
++    return rtc->sock;
++}
++#endif
++
+ int tailrtc_handle_offer(tailrtc_t *rtc,
+                          const char *offer_sdp,
+                          const char *const *host_ips,
+diff --git a/tailrtc/src/tailrtc_transport.c b/tailrtc/src/tailrtc_transport.c
+index ef8f863..ea7d908 100644
+--- a/tailrtc/src/tailrtc_transport.c
++++ b/tailrtc/src/tailrtc_transport.c
+@@ -574,10 +574,20 @@ static void handle_rx_dtls(tailrtc_t *rtc, const uint8_t *rx_buf, size_t n,
+     int from_active = sockaddr_eq_storage(from, &rtc->remote_addr);
+     if (!from_active && !rtc->dtls_rx_seen &&
+         !atomic_load_explicit(&rtc->dtls_connected, memory_order_acquire)) {
++        int allow_switch = 0;
+         int pidx = find_pending_peer(rtc, from);
+-        if (pidx >= 0 && rtc->pending_peers[pidx].verified &&
+-            set_active_peer(rtc, from, from_len) == 0) {
++        if (pidx >= 0 && rtc->pending_peers[pidx].verified) {
+             remove_pending_peer(rtc, (size_t)pidx);
++            allow_switch = 1;
++        } else {
++            for (size_t i = 0; i < rtc->remote_candidate_count; i++) {
++                if (sockaddr_eq_storage(from, &rtc->remote_candidates[i])) {
++                    allow_switch = 1;
++                    break;
++                }
++            }
++        }
++        if (allow_switch && set_active_peer(rtc, from, from_len) == 0) {
+             rtc->remote_nominated = 1;
+             rtc->last_consent_ms = tailrtc_now_ms();
+             from_active = 1;

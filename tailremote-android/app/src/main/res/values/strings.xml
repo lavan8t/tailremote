@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TailRemote</string>
+    <string name="accessibility_service_label">Remote touch</string>
+    <string name="accessibility_service_description">Lets remote viewers tap, swipe, scroll, and type when you share your screen.</string>
+    <string name="host_notification_channel">Screen sharing</string>
+    <string name="host_notification_title">Sharing screen</string>
+    <string name="host_notification_text">Tap Stop to end sharing.</string>
+</resources>

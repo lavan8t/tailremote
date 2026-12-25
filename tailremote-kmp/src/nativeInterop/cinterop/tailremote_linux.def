@@ -1,0 +1,3 @@
+headers = tailremote_linux_bridge.h
+headerFilter = tailremote_linux_bridge.h
+package = com.tailremote.nativebridge
